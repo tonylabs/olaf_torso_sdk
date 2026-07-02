@@ -6,7 +6,7 @@ import time
 
 import numpy as np
 
-from dreambo_torso import Dreambo
+from olaf_torso import Dreambo
 
 with Dreambo(media_backend="no_media") as mini:
     mini.goto_target(neck=[0.0, 0.2, 0.0], nose=[0.0, 0.0, 0.0], duration=1.0)

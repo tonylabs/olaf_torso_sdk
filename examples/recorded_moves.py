@@ -17,8 +17,8 @@ schema (``neck`` / ``left_arm`` / ``right_arm`` / ``nose``) and point
 
 import argparse
 
-from dreambo_torso import Dreambo
-from dreambo_torso.motion.recorded_move import RecordedMove, RecordedMoves
+from olaf_torso import Dreambo
+from olaf_torso.motion.recorded_move import RecordedMove, RecordedMoves
 
 
 def main(dataset_path: str) -> None:

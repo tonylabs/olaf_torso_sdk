@@ -36,7 +36,7 @@ except ImportError:
 
 import numpy as np
 
-from dreambo_torso import Dreambo
+from olaf_torso import Dreambo
 
 
 def main() -> None:

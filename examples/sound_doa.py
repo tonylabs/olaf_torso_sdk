@@ -5,7 +5,7 @@ This script reads the DoA angle from the daemon's REST endpoint
 the three Damiao neck motors directly through
 ``dreambo_motor_controller.DreamboMotorController``.
 
-DoA convention (from ``dreambo_torso.media.audio_doa``):
+DoA convention (from ``olaf_torso.media.audio_doa``):
 
     angle in radians, 0 = left, π/2 = front/back, π = right.
 
@@ -64,7 +64,7 @@ TRACK_GAIN_ROLL = 0.04
 
 # Hard angular-velocity cap per axis (rad/s) — only kicks in when the error
 # is large enough that the proportional step would exceed this cap.
-MAX_YAW_RATE_RAD_S = 1.5   # ~86°/s
+MAX_YAW_RATE_RAD_S = 1.5  # ~86°/s
 MAX_PITCH_RATE_RAD_S = 0.6
 MAX_ROLL_RATE_RAD_S = 0.6
 # Use only a fraction of the hard pitch/roll envelope for the idle
@@ -79,9 +79,7 @@ def doa_to_neck_yaw(doa_angle_rad: float) -> float:
     return (np.pi / 2.0) - doa_angle_rad
 
 
-def safe_clamp(
-    value: float, limits: tuple[float, float], axis_name: str
-) -> float:
+def safe_clamp(value: float, limits: tuple[float, float], axis_name: str) -> float:
     """Clamp *value* to [lower, upper] and print a warning when clipped."""
     lower, upper = limits
     if value < lower or value > upper:
@@ -242,24 +240,30 @@ def main() -> None:
             # angular velocity cap. Step = clip(gain*error, ±rate*dt).
             commanded_yaw = safe_clamp(
                 slew_proportional(
-                    commanded_yaw, target_yaw,
-                    TRACK_GAIN_YAW, MAX_YAW_RATE_RAD_S * dt,
+                    commanded_yaw,
+                    target_yaw,
+                    TRACK_GAIN_YAW,
+                    MAX_YAW_RATE_RAD_S * dt,
                 ),
                 yaw_limits,
                 "yaw",
             )
             commanded_pitch = safe_clamp(
                 slew_proportional(
-                    commanded_pitch, target_pitch,
-                    TRACK_GAIN_PITCH, MAX_PITCH_RATE_RAD_S * dt,
+                    commanded_pitch,
+                    target_pitch,
+                    TRACK_GAIN_PITCH,
+                    MAX_PITCH_RATE_RAD_S * dt,
                 ),
                 pitch_limits,
                 "pitch",
             )
             commanded_roll = safe_clamp(
                 slew_proportional(
-                    commanded_roll, target_roll,
-                    TRACK_GAIN_ROLL, MAX_ROLL_RATE_RAD_S * dt,
+                    commanded_roll,
+                    target_roll,
+                    TRACK_GAIN_ROLL,
+                    MAX_ROLL_RATE_RAD_S * dt,
                 ),
                 roll_limits,
                 "roll",

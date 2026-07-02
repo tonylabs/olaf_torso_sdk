@@ -13,12 +13,12 @@ from typing import List
 
 import pytest
 
-from dreambo_torso.media.camera_constants import (
+from olaf_torso.media.camera_constants import (
     ArducamSpecs,
     CameraSpecs,
     DreamboTorsoCameraSpecs,
 )
-from dreambo_torso.media.device_detection import (
+from olaf_torso.media.device_detection import (
     DeviceInfo,
     find_audio_device,
     find_video_device,

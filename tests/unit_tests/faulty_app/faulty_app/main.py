@@ -1,6 +1,6 @@
 import threading
 
-from dreambo_torso import Dreambo, ReachyMiniApp
+from olaf_torso import Dreambo, ReachyMiniApp
 
 
 class FaultyApp(ReachyMiniApp):

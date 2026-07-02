@@ -14,8 +14,8 @@ import numpy as np
 import pytest
 import uvicorn
 
-from dreambo_torso.daemon.app.main import Args, create_app
-from dreambo_torso.dreambo_torso import Dreambo
+from olaf_torso.daemon.app.main import Args, create_app
+from olaf_torso.olaf_torso import Dreambo
 
 
 async def _start_server() -> tuple[uvicorn.Server, threading.Thread, int]:

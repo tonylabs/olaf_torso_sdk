@@ -25,7 +25,7 @@ Quick conventions for working across these repos:
 This repo uses [`uv`](https://github.com/astral-sh/uv) to manage its virtual environment. Always run Python tooling, scripts, tests, and linters through the `uv`-managed `.venv` — do not invoke the system Python or create a separate `venv`/`virtualenv`.
 
 - Sync dependencies with `uv sync` (the source of truth is `pyproject.toml` + `uv.lock`).
-- Run commands inside the env with `uv run <cmd>` (e.g. `uv run python -m dreambo_torso ...`, `uv run pytest`, `uv run ruff check .`).
+- Run commands inside the env with `uv run <cmd>` (e.g. `uv run python -m olaf_torso ...`, `uv run pytest`, `uv run ruff check .`).
 - If you need an interactive shell, activate `.venv/bin/activate`; otherwise prefer `uv run` so the lockfile is respected.
 - Never add or upgrade a dependency by editing `pyproject.toml` alone — use `uv add` / `uv lock` so `uv.lock` stays in sync.
 

@@ -1,6 +1,6 @@
 """Minimal getting-started example: connect to Dreambo and tilt the neck up."""
 
-from dreambo_torso import Dreambo
+from olaf_torso import Dreambo
 
 with Dreambo() as dreambo:
     # Chin-up nod with arms at rest.

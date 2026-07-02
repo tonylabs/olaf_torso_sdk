@@ -9,7 +9,7 @@ saving.
 
 Arm joints are converted to upper-arm direction vectors via
 ``DreamboArmKinematics.direction()`` and stored in the new emotion-library
-schema (see ``dreambo_torso/motion/recorded_move.py``)::
+schema (see ``olaf_torso/motion/recorded_move.py``)::
 
     {
       "description": "...",

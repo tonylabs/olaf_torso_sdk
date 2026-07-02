@@ -14,7 +14,7 @@ import wave
 
 import numpy as np
 
-from dreambo_torso import Dreambo
+from olaf_torso import Dreambo
 
 
 def play_wav(mini: "Dreambo", wav_path: str) -> None:

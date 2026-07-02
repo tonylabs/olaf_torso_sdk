@@ -16,7 +16,7 @@ import asyncio
 
 import pytest
 
-from dreambo_torso.daemon.robot_app_lock import RobotAppLock, RobotAppLockState
+from olaf_torso.daemon.robot_app_lock import RobotAppLock, RobotAppLockState
 
 
 # ---------------------------------------------------------------------------

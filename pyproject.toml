@@ -3,7 +3,7 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dreambo-torso"
+name = "olaf-torso"
 version = "1.0.3"
 authors = [{ name = "CreatEra Robotics", email = "contact@createra.tech" }]
 description = ""
@@ -66,13 +66,13 @@ wireless-version = [
 ]
 opencv = ["opencv-python<=5.0", "cv2_enumerate_cameras>=1.2.1"]
 all = [
-    "dreambo-torso[examples]",
-    "dreambo-torso[mujoco]",
-    "dreambo-torso[nn_kinematics]",
-    "dreambo-torso[placo_kinematics]",
-    "dreambo-torso[rerun]",
-    "dreambo-torso[wireless-version]",
-    "dreambo-torso[opencv]"
+    "olaf-torso[examples]",
+    "olaf-torso[mujoco]",
+    "olaf-torso[nn_kinematics]",
+    "olaf-torso[placo_kinematics]",
+    "olaf-torso[rerun]",
+    "olaf-torso[wireless-version]",
+    "olaf-torso[opencv]"
 ]
 
 [dependency-groups]
@@ -89,9 +89,9 @@ dev = [
 ]
 
 [project.scripts]
-dreambo-torso-daemon = "dreambo_torso.daemon.app.main:main"
-dreambo-torso-app-assistant = "dreambo_torso.apps.app:main"
-dreambo-torso-reflash-motors = "dreambo_torso.tools.reflash_motors:main"
+olaf-torso-daemon = "olaf_torso.daemon.app.main:main"
+olaf-torso-app-assistant = "olaf_torso.apps.app:main"
+olaf-torso-reflash-motors = "olaf_torso.tools.reflash_motors:main"
 
 [tool.uv]
 dependency-metadata = [
@@ -110,14 +110,15 @@ where = ["src"]
 
 
 [tool.setuptools.package-data]
-dreambo_torso = ["**/*"] # includes all non .py files
+olaf_torso = ["**/*"] # includes all non .py files
 
 [tool.ruff]
 exclude = [
-    "src/dreambo_torso/__init__.py",
+    "src/olaf_torso/__init__.py",
     "build/*",
     "conftest.py",
     "src/reachy_mini_dashboard/*",
+    "src/olaf_torso/descriptions/olaf_torso/urdf/*",  # vendored submodule (olaf_description)
     "tests/*",
 ]
 lint.extend-select = ["I", "D"]

@@ -31,8 +31,8 @@ import time
 
 import numpy as np
 
-from dreambo_torso import Dreambo
-from dreambo_torso.media.audio_utils import save_audio_to_wav
+from olaf_torso import Dreambo
+from olaf_torso.media.audio_utils import save_audio_to_wav
 
 TIMEOUT = 10
 DURATION = 10  # seconds

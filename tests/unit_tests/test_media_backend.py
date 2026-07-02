@@ -4,7 +4,7 @@ import warnings
 
 import pytest
 
-from dreambo_torso.media.media_manager import MediaBackend, _resolve_backend
+from olaf_torso.media.media_manager import MediaBackend, _resolve_backend
 
 
 class TestMediaBackend:

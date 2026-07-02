@@ -11,7 +11,7 @@ from typing import get_args
 
 from pydantic import BaseModel
 
-from dreambo_torso.io.protocol import AnyCommand
+from olaf_torso.io.protocol import AnyCommand
 
 # ---------------------------------------------------------------------------
 # Helpers

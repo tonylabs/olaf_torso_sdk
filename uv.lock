@@ -834,7 +834,7 @@ wheels = [
 ]
 
 [[package]]
-name = "dreambo-torso"
+name = "olaf-torso"
 version = "1.0.3"
 source = { editable = "." }
 dependencies = [
@@ -945,13 +945,13 @@ requires-dist = [
     { name = "cv2-enumerate-cameras", marker = "extra == 'examples'", specifier = ">=1.2.1" },
     { name = "cv2-enumerate-cameras", marker = "extra == 'opencv'", specifier = ">=1.2.1" },
     { name = "dreambo-motor-controller", specifier = ">=1.3.0" },
-    { name = "dreambo-torso", extras = ["examples"], marker = "extra == 'all'" },
-    { name = "dreambo-torso", extras = ["mujoco"], marker = "extra == 'all'" },
-    { name = "dreambo-torso", extras = ["nn-kinematics"], marker = "extra == 'all'" },
-    { name = "dreambo-torso", extras = ["opencv"], marker = "extra == 'all'" },
-    { name = "dreambo-torso", extras = ["placo-kinematics"], marker = "extra == 'all'" },
-    { name = "dreambo-torso", extras = ["rerun"], marker = "extra == 'all'" },
-    { name = "dreambo-torso", extras = ["wireless-version"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["examples"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["mujoco"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["nn-kinematics"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["opencv"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["placo-kinematics"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["rerun"], marker = "extra == 'all'" },
+    { name = "olaf-torso", extras = ["wireless-version"], marker = "extra == 'all'" },
     { name = "dreambo-torso-kinematics", specifier = ">=2.1.0" },
     { name = "fastapi" },
     { name = "gpiozero", marker = "sys_platform == 'linux' and extra == 'wireless-version'", specifier = ">=2.0.0" },

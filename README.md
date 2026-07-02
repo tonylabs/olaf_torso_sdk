@@ -1,4 +1,4 @@
-# Dreamo Robot Torso SDK 🤖
+# Olaf Robot Torso SDK 🤖
 
 **Dreambo robot is an open-source, expressive robot made for hackers and AI builders.**
 
@@ -202,20 +202,20 @@ ls -la /dev/bus/usb/$(lsusb | grep 2886 | awk '{printf "%03d/%03d", $2, $4}' | t
 # Expected: crw-rw-rw- (mode 0666) — readable/writable by everyone
 ```
 
-Restart dreambo-torso-daemon
+Restart olaf-torso-daemon
 
 ---
 
 ## Customize Video Devices
 
-1. Run `gst-device-monitor-1.0 Video/Source` to confirm the exact display-name string and edit `src/dreambo_torso/media/device_detection.py`:
+1. Run `gst-device-monitor-1.0 Video/Source` to confirm the exact display-name string and edit `src/olaf_torso/media/device_detection.py`:
 
 ```python
 DEFAULT_CAM_NAMES: Sequence[str] = ("USB Camera", "Arducam_12MP", "imx708")
 DEFAULT_AUDIO_TARGET: Tuple[str, ...] = ("ReSpeaker",)
 ```
 
-2. For camera, edit VID|PID from `src/dreambo_torso/media/camera_constants.py`:
+2. For camera, edit VID|PID from `src/olaf_torso/media/camera_constants.py`:
 
 ```python
 class DreamboTorsoCameraSpecs(CameraSpecs):
@@ -263,13 +263,13 @@ Bus 004 Device 002: ID 2886:001e Seeed Technology Co., Ltd. reSpeaker Flex XVF38
 1. Calibrate servos by running the following command for example:
 
 ```bash
-python -m dreambo_torso.tools.calibrate_motor left_arm_pitch
+python -m olaf_torso.tools.calibrate_motor left_arm_pitch
 ```
 
 2. Write new parameters into servo's EEPROM:
 
 ```bash
-python -m dreambo_torso.tools.setup_motor  src/dreambo_torso/assets/config/hardware_config.yaml left_arm_pitch /dev/ttyACM0 --update-config
+python -m olaf_torso.tools.setup_motor  src/olaf_torso/assets/config/hardware_config.yaml left_arm_pitch /dev/ttyACM0 --update-config
 ```
 
 ---
@@ -284,13 +284,13 @@ uv sync --extra mujoco       # or: uv pip install 'mujoco==3.3.0'
 
 ```bash
 # With the GUI viewer (recommended first time)
-dreambo-torso-daemon --sim --scene empty
+olaf-torso-daemon --sim --scene empty
 
 # Headless (no viewer, just physics + WS server)
-dreambo-torso-daemon --sim --headless --scene empty
+olaf-torso-daemon --sim --headless --scene empty
 
 # Other built-in scene
-dreambo-torso-daemon --sim --scene minimal
+olaf-torso-daemon --sim --scene minimal
 ```
 
 ---
@@ -298,7 +298,7 @@ dreambo-torso-daemon --sim --scene minimal
 ## Launch Dreambo torsor Daemon
 
 ```bash
-DREAMBO_DISABLE_AUDIO=1 dreambo-torso-daemon
+DREAMBO_DISABLE_AUDIO=1 olaf-torso-daemon
 
 #Or export it once for the session:
 export DREAMBO_DISABLE_AUDIO=1
@@ -312,7 +312,7 @@ Pre-recorded emotion clips are hosted on the
 [`tonylabs/dreambo-emotions-library`](https://www.modelscope.cn/datasets/tonylabs/dreambo-emotions-library)
 dataset on ModelScope. Each clip is a per-frame trajectory JSON paired
 with an audio cue WAV of the same basename (`yes1.json` ↔ `yes1.wav`).
-The SDK loads them via `dreambo_torso.motion.recorded_move.RecordedMoves`,
+The SDK loads them via `olaf_torso.motion.recorded_move.RecordedMoves`,
 which resolves the JSON–WAV pairing client-side at playback time.
 
 ### Startup prefetch, then local-only playback
@@ -392,7 +392,7 @@ What happens, in order:
 5. Computes upper-arm direction vectors via the spherical-5-bar FK and
    writes the JSON to `scripts/emotion_library/dataset/<emotion>.json`
    in the schema documented in
-   [`src/dreambo_torso/motion/recorded_move.py`](src/dreambo_torso/motion/recorded_move.py).
+   [`src/olaf_torso/motion/recorded_move.py`](src/olaf_torso/motion/recorded_move.py).
    If any frame's FK fails, the recorder falls back to saving raw
    `(theta_a, theta_b)` joints and prints a hint.
 6. Re-enables arm + nose torque so the daemon comes back up in a
@@ -425,7 +425,7 @@ the network once a cache exists. To propagate the new clip:
 
 ```bash
 # on each consumer Pi
-systemctl --user restart dreambo-torso-daemon   # or however you launch it
+systemctl --user restart olaf-torso-daemon   # or however you launch it
 ```
 
 The startup prefetch on the next daemon launch pulls the change and the
